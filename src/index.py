@@ -20,7 +20,9 @@ embeddings = GoogleGenerativeAIEmbeddings(
     model=EMBEDDING_MODEL,
     output_dimensionality=EMBEDDING_DIM,
 )
+
 vector_store = FAISS.from_documents(chunks, embeddings)
+
 retriever = vector_store.as_retriever(
     search_type="similarity",
     search_kwargs={"k": TOP_K},
