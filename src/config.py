@@ -1,0 +1,12 @@
+VIDEO_ID = "yKTEC1Y5bEQ"
+LANGUAGES = ("en", "en-US")
+
+CHUNK_SIZE = 1000
+CHUNK_OVERLAP = 200
+TOP_K = 4
+
+EMBEDDING_MODEL = "gemini-embedding-2"
+EMBEDDING_DIM = 768
+
+LLM_MODEL = "openai/gpt-oss-120b"
+TEMPERATURE = 0
