@@ -4,7 +4,7 @@ from langchain_core.runnables import RunnableLambda, RunnableParallel, RunnableP
 from langchain_groq import ChatGroq
 
 from src.config import LLM_MODEL, TEMPERATURE
-from src.index import retriever
+from src.index import multiquery_retriever
 from src.prompts import prompt
 
 load_dotenv()
@@ -16,7 +16,7 @@ def format_docs(retrieved_docs):
 
 parallel_chain = RunnableParallel(
     {
-        "context": retriever | RunnableLambda(format_docs),
+        "context": multiquery_retriever | RunnableLambda(format_docs),
         "question": RunnablePassthrough(),
     }
 )
